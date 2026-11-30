@@ -1,5 +1,4 @@
 /*
- * Copyright 2025 JamilWare Technologies
  * SPDX-License-Identifier: gpl-3.0
  */
 import { mkdirSync, readFileSync, readdirSync, existsSync, writeFileSync } from 'node:fs';
