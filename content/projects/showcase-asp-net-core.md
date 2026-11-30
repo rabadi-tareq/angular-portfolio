@@ -7,5 +7,5 @@ topics: [asp-net-core, entity-framework-core]
 tags: [showcase]
 image: /assets/images/projects/aspnet-core-showcase.png
 show: true
-date: 05/07/2026
+date: 06/11/2026
 ---
