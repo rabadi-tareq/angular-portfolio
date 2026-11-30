@@ -1,6 +1,6 @@
 ---
 name: Professional Portfolio
-description: The project for this Professional Portoflio website, created with Jekyll and hosted on github pages.
+description: The project for this Professional Portfolio website, created with Jekyll and hosted on github pages.
 github: https://github.com/rabadi-tareq/portfolio
 tech: [Ruby (Jekyll), Liquid, HTML, Sass, Javascript, Markdown] 
 tags: [showcase, businessValue]
