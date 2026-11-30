@@ -1,0 +1,32 @@
+<div class="project-card-container">
+  <div class="image">
+    <a [href]="project().github" target="_blank" rel="noopener">
+      <img [src]="project().image" alt="" />
+    </a>
+  </div>
+
+  <div class="description">{{ project().description }}</div>
+  <div class="last-updated">Last Updated - {{ project().dateDisplay }}</div>
+  <div class="topic">
+    @for (topic of project().topics; track $index) {
+      <div class="item">{{ topic }}</div>
+    }
+  </div>
+  <div class="tags">
+    @for (tag of project().tags; track $index) {
+      <div class="tooltip-container" [attr.data-tooltip]="store.tagTooltip(tag)">
+        <div [class]="tag">#{{ tag }}</div>
+      </div>
+    }
+  </div>
+  <div class="action-buttons">
+    <a [href]="project().github" target="_blank" rel="noopener" class="button-link">
+      Read More
+      <img src="/assets/images/forward-arrow-3.svg" alt="view more" />
+    </a>
+    <a [href]="project().github" target="_blank" rel="noopener" class="button-link">
+      View Code
+      <img src="/assets/images/github.svg" alt="github profile" />
+    </a>
+  </div>
+</div>

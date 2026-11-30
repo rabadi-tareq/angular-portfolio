@@ -1,0 +1,27 @@
+# Copyright 2025 JamilWare Technologies
+# SPDX-License-Identifier: gpl-3.0
+
+- name: Home
+  link: /
+  show: true
+- name: Skills
+  link: /pages/skills.html
+  show: true
+- name: Projects
+  link: /pages/projects.html
+  show: true
+- name: Experience
+  link: /pages/experience.html
+  show: true
+- name: Certification
+  link: /pages/certifications.html
+  show: false
+- name: Education
+  link: /pages/education.html
+  show: true
+- name: Blog
+  link: /pages/blog.html
+  show: false
+- name: Contact
+  link: /pages/about.html
+  show: false

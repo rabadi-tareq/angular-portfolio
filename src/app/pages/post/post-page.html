@@ -1,0 +1,14 @@
+@if (post(); as post) {
+  <h1>{{ post.title }}</h1>
+
+  <p>
+    {{ post.dateDisplay }}
+    @if (author(); as author) {
+      - <a [routerLink]="author.url">{{ author.name }}</a>
+    }
+  </p>
+
+  <div [innerHTML]="post.contentHtml"></div>
+} @else {
+  <app-not-found-page />
+}

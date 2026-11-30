@@ -1,0 +1,28 @@
+<div class="projects-container">
+  <div class="center">
+    <table class="table">
+      <tbody>
+        <tr>
+          <td>
+            <table>
+              <tbody>
+                <tr>
+                  <td>
+                    <app-underlined-title header="Projects" />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td class="projects">
+            @for (project of store.visibleProjects; track project.file) {
+              <div><app-project-card [project]="project" /></div>
+            }
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

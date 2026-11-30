@@ -1,0 +1,7 @@
+# Copyright 2025 JamilWare Technologies
+# SPDX-License-Identifier: gpl-3.0
+
+- name: Resume
+  link: /assets/downloads/Tareq Rabadi Resume.docx
+- name: Skills
+  link: /assets/downloads/SkillSet.pdf

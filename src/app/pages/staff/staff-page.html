@@ -1,0 +1,13 @@
+<h1>Staff</h1>
+
+<ul>
+  @for (author of store.site.authors; track author.file) {
+    <li>
+      <h2>
+        <a [routerLink]="author.url">{{ author.name }}</a>
+      </h2>
+      <h3>{{ author.position }}</h3>
+      <div [innerHTML]="author.contentHtml"></div>
+    </li>
+  }
+</ul>

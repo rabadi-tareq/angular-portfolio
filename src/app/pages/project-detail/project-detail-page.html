@@ -1,0 +1,5 @@
+@if (project(); as project) {
+  <div [innerHTML]="project.contentHtml"></div>
+} @else {
+  <app-not-found-page />
+}

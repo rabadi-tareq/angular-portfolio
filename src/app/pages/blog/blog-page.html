@@ -1,0 +1,12 @@
+<h1>Latest Posts</h1>
+
+<ul>
+  @for (post of store.site.posts; track post.url) {
+    <li>
+      <h2>
+        <a [routerLink]="post.url">{{ post.title }} - {{ post.author }} - {{ post.layout }}</a>
+      </h2>
+      <div [innerHTML]="post.excerptHtml"></div>
+    </li>
+  }
+</ul>

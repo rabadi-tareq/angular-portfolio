@@ -1,0 +1,18 @@
+@if (author(); as author) {
+  <h1>{{ author.name }}</h1>
+  <h2>{{ author.position }}</h2>
+
+  <div [innerHTML]="author.contentHtml"></div>
+
+  <a href="/assets/downloads/Tareq Rabadi Resume.docx">Resume</a>
+  <h2>Posts</h2>
+  <ul>
+    @for (post of posts(); track post.url) {
+      <li>
+        <a [routerLink]="post.url">{{ post.title }}</a>
+      </li>
+    }
+  </ul>
+} @else {
+  <app-not-found-page />
+}
