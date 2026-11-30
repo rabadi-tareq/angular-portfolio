@@ -70,10 +70,6 @@ test('buildSiteContent matches the repository content', () => {
   assert.equal(dsa.dateDisplay, 'July 03, 2026');
   assert.equal(dsa.topics.length, 9);
   assert.deepEqual(content.projects.find((p) => p.file === '04_advanced-csharp').topics, []);
-  assert.equal(content.posts[0].url, '/2018/08/22/carrots.html');
-  const bananas = content.posts.find((p) => p.slug === 'bananas');
-  assert.equal(bananas.title, 'Bananas');
-  assert.equal(bananas.dateDisplay, '20 Aug 2018');
-  assert.ok(bananas.contentHtml.includes('&#8220;plantains&#8221;'));
-  assert.ok(bananas.contentHtml.includes('\u2013'));
+  assert.deepEqual(content.authors, []);
+  assert.deepEqual(content.posts, []);
 });

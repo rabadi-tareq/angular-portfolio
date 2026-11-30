@@ -127,7 +127,11 @@ function readYaml(name) {
 }
 
 function listFiles(dir, extension) {
-  return readdirSync(join(CONTENT_DIR, dir))
+  const path = join(CONTENT_DIR, dir);
+  if (!existsSync(path)) {
+    return [];
+  }
+  return readdirSync(path)
     .filter((name) => name.endsWith(extension))
     .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 }

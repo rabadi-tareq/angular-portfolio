@@ -2,8 +2,6 @@
 
 Static Angular rebuild of the Jekyll portfolio at https://tareq-rabadi.com. It keeps the same pages, URLs (including the `.html` suffixes), content and look, and is deployed to GitHub Pages.
 
-The migration plan this project follows is in [MIGRATION-PLAN.md](./MIGRATION-PLAN.md).
-
 ## Commands
 
 | Command                | What it does                                                                                    |
@@ -25,7 +23,8 @@ Build output is `dist/angular-portolfio/browser`.
 
 - `content/data/*.yml` - banner text, navigation, tag tooltips
 - `content/projects/*.md` - one file per project (front matter only). The file name must match the GitHub repository name for the daily bot to refresh it.
-- `content/authors/*.md`, `content/posts/*.md`, `content/pages/about.md`
+- `content/pages/about.md`
+- `content/authors/*.md`, `content/posts/*.md` - optional; the folders may be absent
 
 `scripts/update_repos.py` (run daily by the workflow) rewrites `date`, `description` and `topics` in `content/projects/<repo-name>.md` from the GitHub API. Dates are stored as `dd/mm/yyyy`.
 
@@ -43,7 +42,7 @@ GitHub disables scheduled workflows after 60 days without repository activity; t
 4. In the **old** `portfolio` repo, Settings > Pages, remove the custom domain `tareq-rabadi.com` (a custom domain can belong to only one Pages site).
 5. In the **new** repo, Settings > Pages, set the custom domain `tareq-rabadi.com`, wait for the DNS check and enable **Enforce HTTPS**.
 6. Disable the old repo's workflow (or its cron) so two bots don't run.
-7. Verify https://tareq-rabadi.com and these URLs: `/`, `/pages/about.html`, `/pages/blog.html`, `/pages/staff.html`, `/projects/showcase-blazor.html`, `/authors/jill.html`, `/2018/08/20/bananas.html`, and an unknown URL (404 page).
+7. Verify https://tareq-rabadi.com and these URLs: `/`, `/pages/about.html`, `/pages/blog.html`, `/pages/staff.html`, `/projects/showcase-blazor.html`, and an unknown URL (404 page).
 
 ## Licence
 

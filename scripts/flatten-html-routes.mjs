@@ -45,7 +45,6 @@ function expectedFiles() {
   return [
     'index.html',
     '404.html',
-    'CNAME',
     ...pages,
     ...site.projects.map((p) => `projects/${p.file}.html`),
     ...site.authors.map((a) => `authors/${a.file}.html`),

@@ -40,14 +40,6 @@ describe('PageTitleStrategy', () => {
     );
   });
 
-  it('resolves the title of a post', async () => {
-    expect(await titleAfterNavigating('/2018/08/20/bananas.html')).toBe('Tareq Rabadi - Bananas');
-  });
-
-  it('resolves the title of an author', async () => {
-    expect(await titleAfterNavigating('/authors/jill.html')).toBe('Tareq Rabadi - Jill Smith');
-  });
-
   it('uses the not-found title for unknown documents', async () => {
     expect(await titleAfterNavigating('/projects/nope.html')).toBe('Tareq Rabadi - Page not found');
   });
