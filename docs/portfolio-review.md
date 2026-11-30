@@ -17,7 +17,7 @@ Findings are ordered by importance.
 
 ## Smaller polish
 
-- **Repo name typo.** The repo and folder are named "portolfio" instead of "portfolio". Renaming means renaming the GitHub repo and the local folder, and updating `angular-portolfio` in `angular.json`, `package.json` and the `dist/angular-portolfio/browser` paths in `.github/workflows/deploy.yml`, `scripts/flatten-html-routes.mjs` and `README.md`.
+- **Local folder name typo.** The local folder is named `angular-portolfio` instead of `angular-portfolio`. Close VS Code, rename the folder in Explorer and reopen it. Git and the deploy aren't affected, since the GitHub repo is already named correctly.
 - **Generated title bug.** The Hacker Rank project's title comes out as "07_hacker Rank And Leet Code Challenges" because it has no `title`. The number prefix shows. Add a `title` to the project files that lack one.
 - **Copyright line.** Every file says "Copyright 2025 JamilWare Technologies". Confirm that name is intentional. A company name that doesn't match your own name can confuse a reader.
 - **Resume and skills files.** The `.docx` and `.pdf` in `public/assets/downloads/` could not be inspected, and they're publicly downloadable. Check they're current and don't contain a home address or phone number you don't want public.

@@ -11,9 +11,9 @@ Static Angular rebuild of the Jekyll portfolio at https://tareq-rabadi.com. It k
 | `npm test`             | Regenerates content, then runs the Angular unit tests (Vitest)                                  |
 | `npm run test:scripts` | Runs the Node tests for `scripts/build-content.mjs`                                             |
 | `npm run content`      | Regenerates `src/app/content/generated/site-content.ts` from `content/`                         |
-| `npm run serve:static` | Serves `dist/angular-portolfio/browser` on http://localhost:8080 (closest to GitHub Pages)      |
+| `npm run serve:static` | Serves `dist/angular-portfolio/browser` on http://localhost:8080 (closest to GitHub Pages)      |
 
-Build output is `dist/angular-portolfio/browser`.
+Build output is `dist/angular-portfolio/browser`.
 
 > The Vite dev server may not fall back to `index.html` for deep links ending in `.html`. Verify deep links with `npm run build` and `npm run serve:static`.
 
@@ -32,13 +32,13 @@ GitHub disables scheduled workflows after 60 days without repository activity; t
 
 ## Deployment
 
-`.github/workflows/deploy.yml` runs on every push to `main`, daily at midnight UTC, and on manual dispatch. It refreshes project data, tests, builds and publishes `dist/angular-portolfio/browser` to GitHub Pages.
+`.github/workflows/deploy.yml` runs on every push to `main`, daily at midnight UTC, and on manual dispatch. It refreshes project data, tests, builds and publishes `dist/angular-portfolio/browser` to GitHub Pages.
 
 ### Cut-over checklist (manual)
 
-1. Create the GitHub repo `rabadi-tareq/angular-portolfio` and push `main`.
+1. Create the GitHub repo `rabadi-tareq/angular-portfolio` and push `main`.
 2. Repo Settings > Pages > Source: **GitHub Actions**.
-3. Run the workflow manually. A `*.github.io/angular-portolfio/` preview will look broken because the site is built for the domain root (`base href="/"`); that is expected.
+3. Run the workflow manually. A `*.github.io/angular-portfolio/` preview will look broken because the site is built for the domain root (`base href="/"`); that is expected.
 4. In the **old** `portfolio` repo, Settings > Pages, remove the custom domain `tareq-rabadi.com` (a custom domain can belong to only one Pages site).
 5. In the **new** repo, Settings > Pages, set the custom domain `tareq-rabadi.com`, wait for the DNS check and enable **Enforce HTTPS**.
 6. Disable the old repo's workflow (or its cron) so two bots don't run.

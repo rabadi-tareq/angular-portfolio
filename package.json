@@ -1,5 +1,5 @@
 ﻿{
-  "name": "angular-portolfio",
+  "name": "angular-portfolio",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
@@ -13,7 +13,7 @@
     "prebuild": "npm run content",
     "pretest": "npm run content",
     "postbuild": "node scripts/flatten-html-routes.mjs",
-    "serve:static": "npx -y http-server dist/angular-portolfio/browser -p 8080 -c-1"
+    "serve:static": "npx -y http-server dist/angular-portfolio/browser -p 8080 -c-1"
   },
   "private": true,
   "packageManager": "npm@11.16.0",

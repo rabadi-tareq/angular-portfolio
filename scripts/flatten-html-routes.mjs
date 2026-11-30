@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { buildSiteContent } from './build-content.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const BROWSER_DIR = join(ROOT, 'dist', 'angular-portolfio', 'browser');
+const BROWSER_DIR = join(ROOT, 'dist', 'angular-portfolio', 'browser');
 
 const rel = (p) => relative(BROWSER_DIR, p).split('\\').join('/');
 
