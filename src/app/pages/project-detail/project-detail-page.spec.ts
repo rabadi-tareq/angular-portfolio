@@ -100,6 +100,9 @@ describe('ProjectDetailPage', () => {
   });
 
   it('expands a collapsed accordion before scrolling when its TOC link is clicked', async () => {
+    expect(sectionButton('decisions').getAttribute('aria-expanded')).toBe('true');
+    sectionButton('decisions').click();
+    await fixture.whenStable();
     expect(sectionButton('decisions').getAttribute('aria-expanded')).toBe('false');
 
     tocLink('Crucial Engineering Decisions').click();

@@ -14,7 +14,7 @@ import { ARCHITECTURE_FLOW, ENGINEERING_DECISIONS } from './project-detail-conte
 })
 export class DeepDive {
   readonly architectureOpen = model(true);
-  readonly decisionsOpen = model(false);
+  readonly decisionsOpen = model(true);
 
   protected readonly flow = ARCHITECTURE_FLOW;
   protected readonly decisions = ENGINEERING_DECISIONS;

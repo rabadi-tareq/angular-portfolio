@@ -45,7 +45,7 @@ export class ProjectDetailPage {
 
   protected readonly activeSection = signal(PAGE_SECTIONS[0].id);
   protected readonly architectureOpen = signal(true);
-  protected readonly decisionsOpen = signal(false);
+  protected readonly decisionsOpen = signal(true);
 
   constructor() {
     const renderer = inject(Renderer2);

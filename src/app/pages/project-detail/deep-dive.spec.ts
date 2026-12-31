@@ -28,35 +28,35 @@ describe('DeepDive', () => {
     );
   });
 
-  it('opens Architecture & Design and collapses Crucial Engineering Decisions by default', () => {
+  it('opens both accordions by default', () => {
     expect(toggle('architecture').textContent).toContain('1. Architecture & Design');
     expect(toggle('architecture').getAttribute('aria-expanded')).toBe('true');
     expect(body('architecture').classList.contains('open')).toBe(true);
     expect(root.querySelectorAll('.flow li').length).toBe(5);
 
     expect(toggle('decisions').textContent).toContain('2. Crucial Engineering Decisions');
-    expect(toggle('decisions').getAttribute('aria-expanded')).toBe('false');
-    expect(body('decisions').classList.contains('open')).toBe(false);
-    expect(body('decisions').hasAttribute('inert')).toBe(true);
-    expect(root.querySelectorAll('tbody tr').length).toBeGreaterThan(0);
-  });
-
-  it('toggles an accordion open and closed from its header button', async () => {
-    toggle('decisions').click();
-    await fixture.whenStable();
     expect(toggle('decisions').getAttribute('aria-expanded')).toBe('true');
     expect(body('decisions').classList.contains('open')).toBe(true);
     expect(body('decisions').hasAttribute('inert')).toBe(false);
+    expect(root.querySelectorAll('tbody tr').length).toBeGreaterThan(0);
+  });
 
+  it('toggles an accordion closed and open again from its header button', async () => {
     toggle('decisions').click();
     await fixture.whenStable();
     expect(toggle('decisions').getAttribute('aria-expanded')).toBe('false');
+    expect(body('decisions').classList.contains('open')).toBe(false);
+    expect(body('decisions').hasAttribute('inert')).toBe(true);
+
+    toggle('decisions').click();
+    await fixture.whenStable();
+    expect(toggle('decisions').getAttribute('aria-expanded')).toBe('true');
   });
 
   it('keeps the two accordions independent', async () => {
     toggle('architecture').click();
     await fixture.whenStable();
     expect(toggle('architecture').getAttribute('aria-expanded')).toBe('false');
-    expect(toggle('decisions').getAttribute('aria-expanded')).toBe('false');
+    expect(toggle('decisions').getAttribute('aria-expanded')).toBe('true');
   });
 });
