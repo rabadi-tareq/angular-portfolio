@@ -2,6 +2,7 @@
  * SPDX-License-Identifier: gpl-3.0
  */
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { Project } from '../../content/content.models';
 import { SITE_CONTENT } from '../../content/generated/site-content';
 import { ProjectCard } from './project-card';
@@ -11,7 +12,10 @@ describe('ProjectCard', () => {
   let root: HTMLElement;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [ProjectCard] }).compileComponents();
+    await TestBed.configureTestingModule({
+      imports: [ProjectCard],
+      providers: [provideRouter([])],
+    }).compileComponents();
     const fixture = TestBed.createComponent(ProjectCard);
     fixture.componentRef.setInput('project', project);
     await fixture.whenStable();
@@ -52,6 +56,13 @@ describe('ProjectCard', () => {
     expect(detailed.querySelector('.project-card-container')?.classList.contains('detailed')).toBe(
       true,
     );
+  });
+
+  it('links the card to the project detail page (not GitHub)', () => {
+    const link = root.querySelector<HTMLAnchorElement>('.card-link');
+    expect(link?.getAttribute('href')).toBe(project.url);
+    expect(link?.getAttribute('aria-label')).toBe(`View details: ${project.title}`);
+    expect(link?.hasAttribute('target')).toBe(false);
   });
 
   it('renders topics, the last-updated date and both action links', () => {

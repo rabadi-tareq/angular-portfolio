@@ -1,0 +1,91 @@
+/**
+ * SPDX-License-Identifier: gpl-3.0
+ */
+
+:host {
+  display: block;
+}
+
+.accordion {
+  scroll-margin-top: 1.5rem;
+  border: 1px solid #24324a;
+  border-radius: 10px;
+  background: #111c2e;
+}
+
+h3 {
+  margin: 0;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    color: #5eead4;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #5eead4;
+    outline-offset: -2px;
+  }
+}
+
+.chevron {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-right: 2px solid #5eead4;
+  border-bottom: 2px solid #5eead4;
+  transform: rotate(-45deg);
+  transition: transform 0.3s ease;
+}
+
+[aria-expanded="true"] .chevron {
+  transform: rotate(45deg);
+}
+
+// Animates the height without measuring it: the row grows from 0fr to 1fr.
+.body {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.3s ease,
+    visibility 0.3s;
+
+  &.open {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+}
+
+.inner {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 1.5rem;
+  color: #cbd5e1;
+}
+
+.open .inner {
+  padding-bottom: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body,
+  .chevron {
+    transition: none;
+  }
+}

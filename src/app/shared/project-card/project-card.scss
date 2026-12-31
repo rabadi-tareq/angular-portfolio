@@ -10,6 +10,7 @@
   --card-description-lines: 2;
   --card-topics-height: 3.7rem;
 
+  position: relative;
   display: flex;
   flex-direction: column;
   overflow: clip; // helps remove the outliers tech bars
@@ -36,6 +37,19 @@
 
   .image {
     padding: 0.5rem;
+
+    // Stretched link: the whole card opens the detail page.
+    .card-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+    }
+
+    .card-link:focus-visible::after {
+      outline: 3px solid #0f9d8f;
+      outline-offset: -3px;
+    }
 
     img {
       display: block;
@@ -173,6 +187,7 @@
   }
 
   .action-buttons {
+    position: relative; // stays above the stretched card link when restored
     display: none;
     padding-top: var(--card-gap);
     padding-bottom: 0.5rem;

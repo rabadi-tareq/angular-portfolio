@@ -1,0 +1,24 @@
+<section class="accordion" [id]="sectionId()">
+  <h3>
+    <button
+      type="button"
+      class="toggle"
+      [attr.aria-expanded]="open()"
+      [attr.aria-controls]="sectionId() + '-body'"
+      (click)="open.set(!open())"
+    >
+      <span>{{ title() }}</span>
+      <span class="chevron" aria-hidden="true"></span>
+    </button>
+  </h3>
+  <div
+    class="body"
+    [id]="sectionId() + '-body'"
+    role="region"
+    [attr.aria-label]="title()"
+    [class.open]="open()"
+    [attr.inert]="open() ? null : ''"
+  >
+    <div class="inner"><ng-content /></div>
+  </div>
+</section>

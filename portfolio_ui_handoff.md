@@ -23,6 +23,8 @@ Status values: `Not started`, `Next`, `In progress`, `Waiting for review`, `Done
 | 3 | Home page: compact banner, JD Matcher, no-scroll | Done | Approved. Final screenshots: `Downloads\screenshots\portfolio-03g-home.png`, `portfolio-03g-projects.png` |
 | 4 | Projects page | Done | Approved. Hero art: isometric stack (`projects-hero-iso-stack.svg`). Screenshots: `Downloads\screenshots\portfolio-04h-home.png`, `portfolio-04h-projects.png`, `portfolio-hero-*.png` |
 | 5 | Final verification | Done | Approved. Screenshots: `Downloads\screenshots\portfolio-05-home.png`, `portfolio-05-projects.png` |
+| 6 | Single project detail page | Done | Approved. Cards open `/projects/<file>.html`; dark-slate page with header, Fast Track, accordions and sticky TOC. See Chat Notes. No screenshots (user's instruction). |
+| 7 | Projects page: cool neutral slate colors | Done | Approved. Hero and filter sidebar recolored (`projects-page.scss` only); see Chat Notes. |
 
 ## 3. Working Rules
 
@@ -94,6 +96,7 @@ JD submit, both search inputs, checkboxes and sort are **enabled but do nothing*
 | Projects page | `src/app/pages/projects/` (`projects-page.*`; hero, filter sidebar, search, count, 4-column grid of `fill` cards; all controls inert; no Sort by dropdown) |
 | Card | `src/app/shared/project-card/` (`size` input `large`/`small`/`fill`; `detailed` input shows description, last-updated, topics, tags and buttons, otherwise they are `display: none` so Home stays compact; sizing via CSS custom properties `--card-width`, `--card-gap`, `--card-font-size`, `--card-description-lines`, `--card-topics-height`; last-updated, topics, tags and the Read More/View Code buttons are TEMPORARILY `display: none`, see section 11) |
 | Data | `src/app/content/content-store.ts` (+ `content-store.spec.ts`), `content.models.ts`, `scripts/build-content.mjs` + `.test.mjs` |
+| Project detail | `src/app/pages/project-detail/` (`project-detail-page` = layout, dark body class, scroll-spy, TOC wiring; `project-header`, `fast-track-card`, `deep-dive`, `accordion-section`, `project-toc`; dummy content in `project-detail-content.ts`) |
 | Placeholder page | `src/app/pages/placeholder/` (still used by Skills, Experience, Certifications, Education) |
 | Post-build check | `scripts/flatten-html-routes.mjs` (already expects `pages/projects.html`) |
 
@@ -140,6 +143,13 @@ The home page is 1922px wide (confirmed by measurement): the banner's `width: 10
 
 ### M5. Final verification
 - Tests and build pass with no budget warnings; both pages reviewed from screenshots; README accurate.
+
+### M6. Single project detail page
+Progressive disclosure for recruiters: executive summary first, expandable engineering detail below. **Out of scope:** site-wide theme toggle, real per-project Fast Track / Architecture / Decisions content (shared dummy content for now), mobile/tablet breakpoints.
+- **Navigation:** clicking a project card on Home or Projects opens `/projects/<file>.html` (existing prerendered route `projects/:file`). `← Back to Projects` links to `/pages/projects.html`.
+- **Theme:** dark slate + teal (`#0f9d8f` / `#14b8a6`), scoped to the detail page. The shared navigation stays legible through a `project-dark` class on `<body>` that sets `--nav-*` CSS variables (defaults keep Home/Projects unchanged).
+- **Layout (two columns):** Overview (real title, description, topics as pills, **View GitHub** external link, inert **Launch Demo** `type="button"`), **Fast Track** card (Challenge / Outcome / Business Impact, dummy), **Technical Deep Dive** with accordions *1. Architecture & Design* (open by default, node-flow diagram) and *2. Crucial Engineering Decisions* (collapsed, trade-off table), and a sticky right **ON THIS PAGE** TOC with scroll-spy, smooth scrolling and auto-expand of collapsed accordions.
+- **Done when:** tests and build pass with no budget warnings and all project detail routes prerender.
 
 ## 8. Verifying each milestone
 
@@ -350,3 +360,7 @@ If a chat gets long before the milestone is finished, mark it `In progress`, rec
 
 **Milestone 5 (Done, approved):** Final verification only; no feature changes. 19 Angular tests and 7 script tests pass; `npm run build` prerenders 32 routes with no WARNING/ERROR/budget output. README updated: nav shows Home and Projects (others `show: false`), the Projects page lists all visible projects with a filter and search that are layout only, and `/pages/projects.html` was added to the cut-over verification URLs. Screenshots at 1920x950 (`portfolio-05-home.png`, `portfolio-05-projects.png`): Home is 1920x950 (no scroll), 4 cards in one row (320x259), View All under them; Projects is 1920 wide with no horizontal scroll, 8 cards in 4 per row (368x421), page height 1332. On approval, mark M5 `Done`; all milestones are then complete.
 
+
+**Milestone 6 (Done, approved):** Single project detail page. `ProjectCard`'s image link is now a stretched `routerLink` to `project().url` (whole card clickable, keyboard focus ring, `aria-label`); Read More / View Code stay hidden (`.action-buttons` got `position: relative` for when they return). The existing `ProjectDetailPage` placeholder was replaced (route `projects/:file` and prerender config already existed; no routing files changed). New components in `pages/project-detail/`: `ProjectHeader`, `FastTrackCard`, `AccordionSection` (grid-rows height animation, `aria-expanded`, `inert` when collapsed), `DeepDive`, `ProjectToc`. The page sets `project-dark` on `<body>` (`styles.scss`) which sets `--nav-*` variables read by `navigation.scss` (defaults unchanged). TOC: scroll-spy via `window:scroll` (section top <= 140px), click expands a collapsed accordion then smooth-scrolls; page has `60vh` bottom padding so the last sections can reach the top. Tests: new `project-detail-page.spec.ts` and `deep-dive.spec.ts`, card link test, Projects page card-link test; `provideRouter([])` added to card/Projects specs. Result: 34 Angular and 7 script tests pass; build prerenders 32 routes, no budget warnings; prerendered `projects/showcase-blazor.html` contains the page and the `project-dark` body class. **Not visually verified** (no screenshots, per the user).
+
+**Milestone 7 (Done, approved):** Projects page recolored to Cool Neutral Slate (spec: `Downloads\projects_page_cool_neutral_slate_color_update.md`), only `src/app/pages/projects/projects-page.scss` changed. Hero: gradient `#f8fafc` -> `#f1f5f9`, bottom border `#e2e8f0`, heading `#0f172a`, subtitle `#475569`. Filter sidebar: background `#f8fafc`, 1px `#e2e8f0` border on top, right and bottom (none on the left, which is flush with the screen edge), heading divider `#e2e8f0`; checkboxes unchanged. Hero art SVG unchanged. The Home banner still uses `#f0fefc` (out of scope). 34 Angular and 7 script tests pass; build prerenders 32 routes with no budget warnings.

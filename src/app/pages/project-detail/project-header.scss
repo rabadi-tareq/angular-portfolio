@@ -1,0 +1,83 @@
+/**
+ * SPDX-License-Identifier: gpl-3.0
+ */
+
+:host {
+  display: block;
+}
+
+.overview {
+  scroll-margin-top: 1.5rem;
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: 2.4rem;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.description {
+  margin: 0 0 1.25rem;
+  max-width: 46rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #94a3b8;
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 0.3rem 0.8rem;
+    border: 1px solid #24324a;
+    border-radius: 999px;
+    background: #162235;
+    color: #cbd5e1;
+    font-size: 0.85rem;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.btn {
+  box-sizing: border-box;
+  padding: 0.65rem 1.4rem;
+  border: 1px solid #0f9d8f;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid #5eead4;
+    outline-offset: 2px;
+  }
+
+  &.primary {
+    background: #0f9d8f;
+    color: #fff;
+
+    &:hover {
+      background: #14b8a6;
+    }
+  }
+
+  &.secondary {
+    background: transparent;
+    color: #5eead4;
+
+    &:hover {
+      background: rgba(20, 184, 166, 0.12);
+    }
+  }
+}

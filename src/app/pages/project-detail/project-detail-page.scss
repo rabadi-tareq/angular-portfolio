@@ -1,0 +1,40 @@
+/**
+ * SPDX-License-Identifier: gpl-3.0
+ */
+
+:host {
+  display: block;
+  color: #e5e7eb;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem;
+  gap: 3rem;
+  box-sizing: border-box;
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 1.5rem 2rem 60vh; // bottom room lets the last sections scroll to the top
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  min-width: 0;
+}
+
+.back {
+  align-self: flex-start;
+  color: #5eead4;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #5eead4;
+    outline-offset: 2px;
+  }
+}

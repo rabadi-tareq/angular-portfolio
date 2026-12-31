@@ -1,0 +1,12 @@
+<section id="fast-track" class="card">
+  <h2>Fast Track</h2>
+  <p class="subtitle">Executive summary of challenge, outcome, and impact</p>
+  <ul>
+    @for (item of items; track item.label) {
+      <li>
+        <strong>{{ item.label }}:</strong>
+        {{ item.text }}
+      </li>
+    }
+  </ul>
+</section>

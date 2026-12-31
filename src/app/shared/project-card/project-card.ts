@@ -2,11 +2,13 @@
  * SPDX-License-Identifier: gpl-3.0
  */
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { ContentStore } from '../../content/content-store';
 import { Project } from '../../content/content.models';
 
 @Component({
   selector: 'app-project-card',
+  imports: [RouterLink],
   templateUrl: './project-card.html',
   styleUrl: './project-card.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

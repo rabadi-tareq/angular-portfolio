@@ -1,5 +1,16 @@
 @if (project(); as project) {
-  <div [innerHTML]="project.contentHtml"></div>
+  <div class="page">
+    <div class="main">
+      <a class="back" routerLink="/pages/projects.html">← Back to Projects</a>
+      <app-project-header [project]="project" />
+      <app-fast-track-card />
+      <app-deep-dive
+        [(architectureOpen)]="architectureOpen"
+        [(decisionsOpen)]="decisionsOpen"
+      />
+    </div>
+    <app-project-toc [active]="activeSection()" [pageUrl]="project.url" (selected)="goTo($event)" />
+  </div>
 } @else {
   <app-not-found-page />
 }

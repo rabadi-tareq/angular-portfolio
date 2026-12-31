@@ -12,3 +12,13 @@ body {
   margin: 0px;
   font-size: 1rem;
 }
+
+// Set by the project detail page; recolors the shared navigation for the dark background.
+body.project-dark {
+  background: #0b1220;
+  --nav-link-color: #cbd5e1;
+  --nav-selected-color: #2dd4bf;
+  --nav-hover-color: #5eead4;
+  --nav-download-color: #fca5a5;
+  --nav-download-icon: #93c5fd;
+}

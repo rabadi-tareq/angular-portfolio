@@ -1,0 +1,42 @@
+/**
+ * SPDX-License-Identifier: gpl-3.0
+ */
+
+:host {
+  display: block;
+}
+
+.card {
+  scroll-margin-top: 1.5rem;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid #24324a;
+  border-left: 4px solid #14b8a6;
+  border-radius: 10px;
+  background: #111c2e;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #fff;
+}
+
+.subtitle {
+  margin: 0.25rem 0 1rem;
+  color: #94a3b8;
+}
+
+ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+
+  li + li {
+    margin-top: 0.6rem;
+  }
+
+  strong {
+    color: #5eead4;
+  }
+}

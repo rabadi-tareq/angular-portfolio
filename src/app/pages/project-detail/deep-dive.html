@@ -1,0 +1,44 @@
+<section class="deep-dive" aria-labelledby="deep-dive-title">
+  <h2 id="deep-dive-title">Technical Deep Dive (Expandable Engineering Dossier)</h2>
+  <p class="subtitle">
+    Click to expand architectural details, trade-offs, and implementation metrics
+  </p>
+
+  <app-accordion-section
+    sectionId="architecture"
+    title="1. Architecture & Design"
+    [(open)]="architectureOpen"
+  >
+    <p>Events flow from the UI through a gateway into a streaming backbone, then to storage.</p>
+    <ol class="flow" aria-label="Architecture flow">
+      @for (node of flow; track node) {
+        <li>{{ node }}</li>
+      }
+    </ol>
+  </app-accordion-section>
+
+  <app-accordion-section
+    sectionId="decisions"
+    title="2. Crucial Engineering Decisions"
+    [(open)]="decisionsOpen"
+  >
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Choice</th>
+          <th scope="col">Selected Tech</th>
+          <th scope="col">Key Trade-off / Rationale</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of decisions; track row.choice) {
+          <tr>
+            <th scope="row">{{ row.choice }}</th>
+            <td>{{ row.tech }}</td>
+            <td>{{ row.rationale }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </app-accordion-section>
+</section>

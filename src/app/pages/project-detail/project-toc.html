@@ -1,0 +1,16 @@
+<nav class="toc" aria-labelledby="toc-title">
+  <h2 id="toc-title">ON THIS PAGE</h2>
+  <ul>
+    @for (section of sections; track section.id) {
+      <li>
+        <a
+          [href]="pageUrl() + '#' + section.id"
+          [class.active]="active() === section.id"
+          [attr.aria-current]="active() === section.id ? 'location' : null"
+          (click)="select($event, section.id)"
+          >{{ section.label }}</a
+        >
+      </li>
+    }
+  </ul>
+</nav>

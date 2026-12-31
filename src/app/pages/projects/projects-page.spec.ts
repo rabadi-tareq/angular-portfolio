@@ -2,6 +2,7 @@
  * SPDX-License-Identifier: gpl-3.0
  */
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { ContentStore } from '../../content/content-store';
 import { ProjectsPage } from './projects-page';
 
@@ -10,7 +11,10 @@ describe('ProjectsPage', () => {
   let store: ContentStore;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [ProjectsPage] }).compileComponents();
+    await TestBed.configureTestingModule({
+      imports: [ProjectsPage],
+      providers: [provideRouter([])],
+    }).compileComponents();
     store = TestBed.inject(ContentStore);
     const fixture = TestBed.createComponent(ProjectsPage);
     await fixture.whenStable();
@@ -45,6 +49,13 @@ describe('ProjectsPage', () => {
     expect(root.querySelectorAll('.filter input[type="checkbox"]').length).toBe(18);
 
     expect(root.querySelector('select')).toBeNull();
+  });
+
+  it('opens each project detail page from its card', () => {
+    const hrefs = Array.from(root.querySelectorAll('.grid .card-link')).map((a) =>
+      a.getAttribute('href'),
+    );
+    expect(hrefs).toEqual(store.visibleProjects.map((p) => p.url));
   });
 
   it('has no form, so the controls cannot reload the page', () => {

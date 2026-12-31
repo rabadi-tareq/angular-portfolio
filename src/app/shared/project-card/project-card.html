@@ -5,7 +5,11 @@
   [class.detailed]="detailed()"
 >
   <div class="image">
-    <a [href]="project().github" target="_blank" rel="noopener">
+    <a
+      class="card-link"
+      [routerLink]="project().url"
+      [attr.aria-label]="'View details: ' + project().title"
+    >
       <img [src]="project().image" alt="" />
     </a>
   </div>

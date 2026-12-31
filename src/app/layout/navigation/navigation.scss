@@ -19,12 +19,13 @@
             flex-direction: row;
 
             .top-left-downloads {
-                color: red;
+                color: var(--nav-download-color, red);
                 font-weight: 300;
 
                 .download-icon {
                     width: 1.5rem;
                     height: 1.5rem;
+                    fill: var(--nav-download-icon, blue);
                 }
             }
 
@@ -36,19 +37,19 @@
                 padding-bottom: 0.3rem;
                 font-size: $link-font-size;
                 &:hover {
-                    color: green;
+                    color: var(--nav-hover-color, green);
                 }
             }
         }
 
         .right-nav {
             .selected-link {
-                color: lightseagreen;
+                color: var(--nav-selected-color, lightseagreen);
                 font-weight: 700;
             }
 
             .default-link {
-                color: darkolivegreen;
+                color: var(--nav-link-color, darkolivegreen);
             }
 
             a {
