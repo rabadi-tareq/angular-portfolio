@@ -9,6 +9,7 @@ import { SITE_CONTENT } from './generated/site-content';
 export class ContentStore {
   readonly site = SITE_CONTENT;
   readonly visibleProjects = SITE_CONTENT.projects.filter((p) => p.show);
+  readonly flagshipProjects = this.visibleProjects.filter((p) => p.flagship);
   readonly visibleRightNav = SITE_CONTENT.rightNavigation.filter((i) => i.show);
 
   /** `file` includes the ".html" suffix, as it appears in the URL. */

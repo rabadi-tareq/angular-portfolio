@@ -21,8 +21,8 @@ Build output is `dist/angular-portfolio/browser`.
 
 `content/` is the source of truth; the generated TypeScript file is git-ignored.
 
-- `content/data/*.yml` - banner text, navigation, tag tooltips
-- `content/projects/*.md` - one file per project (front matter only). The file name must match the GitHub repository name for the daily bot to refresh it.
+- `content/data/*.yml` - banner text, navigation, tag tooltips. The top navigation shows Home and Projects; Skills, Experience and Education are `show: false` until real pages exist.
+- `content/projects/*.md` - one file per project (front matter only). The file name must match the GitHub repository name for the daily bot to refresh it. Set `flagship: true` in the front matter to feature a (visible) project in the Home page's flagship row. The Projects page (`/pages/projects.html`) lists every visible project; its filter list and search box are layout only for now (not wired up).
 - `content/pages/about.md`
 - `content/authors/*.md`, `content/posts/*.md` - optional; the folders may be absent
 
@@ -42,7 +42,7 @@ GitHub disables scheduled workflows after 60 days without repository activity; t
 4. In the **old** `portfolio` repo, Settings > Pages, remove the custom domain `tareq-rabadi.com` (a custom domain can belong to only one Pages site).
 5. In the **new** repo, Settings > Pages, set the custom domain `tareq-rabadi.com`, wait for the DNS check and enable **Enforce HTTPS**.
 6. Disable the old repo's workflow (or its cron) so two bots don't run.
-7. Verify https://tareq-rabadi.com and these URLs: `/`, `/pages/about.html`, `/pages/blog.html`, `/pages/staff.html`, `/projects/showcase-blazor.html`, and an unknown URL (404 page).
+7. Verify https://tareq-rabadi.com and these URLs: `/`, `/pages/projects.html`, `/pages/about.html`, `/pages/blog.html`, `/pages/staff.html`, `/projects/showcase-blazor.html`, and an unknown URL (404 page).
 
 ## Licence
 

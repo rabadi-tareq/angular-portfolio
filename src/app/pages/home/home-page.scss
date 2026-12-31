@@ -1,0 +1,21 @@
+/**
+ * SPDX-License-Identifier: gpl-3.0
+ */
+
+// Fills the screen below the navigation (4.4rem). The JD Matcher takes the free space
+// above it, and a fixed 3.5rem sits between it and the View All button. The banner is
+// pushed down 2.5rem from the navigation, which shrinks the gap between it and the JD box.
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 4.4rem);
+}
+
+app-banner {
+  margin-top: 2.5rem;
+}
+
+app-jd-matcher {
+  margin-top: auto;
+  margin-bottom: 3.5rem;
+}

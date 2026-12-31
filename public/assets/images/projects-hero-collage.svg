@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" fill="none" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" text-anchor="middle">
+  <!-- Decorative hero art, option 2: a loose collage of technology tiles (plain text badges, not trademarked logos). -->
+  <g stroke="#0f9d8f" stroke-width="3" stroke-linecap="round" opacity="0.35">
+    <path d="M330 68H345Q377 68 377 100" />
+    <path d="M220 82H250" />
+    <path d="M132 144H175" />
+    <path d="M377 164V172" />
+  </g>
+
+  <g transform="rotate(-6 290 68)"><rect x="254" y="32" width="80" height="80" rx="16" fill="#5b4bd0" opacity="0.25" /><rect x="250" y="28" width="80" height="80" rx="16" fill="#7c6cf0" /><text x="290" y="77" font-size="26" fill="#fff">.NET</text></g>
+  <g transform="rotate(5 377 132)"><rect x="349" y="104" width="64" height="64" rx="14" fill="#0b7f74" opacity="0.25" /><rect x="345" y="100" width="64" height="64" rx="14" fill="#0f9d8f" /><text x="377" y="140" font-size="24" fill="#fff">C#</text></g>
+  <g transform="rotate(-8 190 82)"><rect x="164" y="56" width="60" height="60" rx="13" fill="#d97a7a" opacity="0.3" /><rect x="160" y="52" width="60" height="60" rx="13" fill="#ffb4b4" /><text x="190" y="90" font-size="22" fill="#a12b2b">Ng</text></g>
+  <g transform="rotate(7 472 66)"><rect x="444" y="38" width="64" height="64" rx="14" fill="#6aa9de" opacity="0.3" /><rect x="440" y="34" width="64" height="64" rx="14" fill="#cfe8ff" /><text x="472" y="74" font-size="24" fill="#1b5fa8">Az</text></g>
+  <g transform="rotate(4 210 170)"><rect x="179" y="139" width="70" height="70" rx="15" fill="#8e82e0" opacity="0.3" /><rect x="175" y="135" width="70" height="70" rx="15" fill="#d9d2ff" /><text x="210" y="178" font-size="24" fill="#4b3bb8">Bz</text></g>
+  <g transform="rotate(-5 528 146)"><rect x="504" y="122" width="56" height="56" rx="13" fill="#d9b24a" opacity="0.3" /><rect x="500" y="118" width="56" height="56" rx="13" fill="#ffe9a8" /><text x="528" y="153" font-size="20" fill="#8a6a00">TS</text></g>
+  <g transform="rotate(6 106 144)"><rect x="84" y="122" width="52" height="52" rx="12" fill="#4fb5aa" opacity="0.3" /><rect x="80" y="118" width="52" height="52" rx="12" fill="#c9f2f0" /><text x="106" y="151" font-size="20" fill="#0b7f74">Go</text></g>
+  <g transform="rotate(-4 299 181)"><rect x="272" y="154" width="62" height="62" rx="14" fill="#d9619a" opacity="0.25" /><rect x="268" y="150" width="62" height="62" rx="14" fill="#ffd9ec" /><text x="299" y="187" font-size="19" fill="#a0306b">SQL</text></g>
+  <g transform="rotate(5 426 198)"><rect x="404" y="176" width="52" height="52" rx="12" fill="#4fb5aa" opacity="0.3" /><rect x="400" y="172" width="52" height="52" rx="12" fill="#d4f4ef" /><text x="426" y="204" font-size="17" fill="#0b7f74">API</text></g>
+  <g transform="rotate(-7 62 62)"><rect x="44" y="44" width="44" height="44" rx="11" fill="#8e82e0" opacity="0.3" /><rect x="40" y="40" width="44" height="44" rx="11" fill="#e2dcff" /><text x="62" y="68" font-size="16" fill="#5b4bd0">AI</text></g>
+</svg>

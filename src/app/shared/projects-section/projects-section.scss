@@ -2,33 +2,40 @@
  * SPDX-License-Identifier: gpl-3.0
  */
 
-$default-padding: 12rem;
-
 .projects-container {
-    margin-top: 5rem;
-    display: flex;
-    justify-content: center;
+    box-sizing: border-box;
     width: 100%;
 
-    .center {
-        
-        width: 90%;
+    // Same width as the JD Matcher so the button sits under its far right edge.
+    .view-all-row {
+        display: flex;
+        justify-content: flex-end;
+        box-sizing: border-box;
+        margin: 0 auto;
+        width: 70%;
+    }
 
-        .table {
-            display: flex;
-            justify-content: flex-start;
-            
-            
-            margin-left: $default-padding;
-            margin-right: $default-padding;
+    .projects {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        padding: 1.5rem 2rem 1.5rem;
+        box-sizing: border-box;
+    }
 
-            .projects {
-                display: flex;
-                //justify-content: center;
-                flex-wrap: wrap;
-                
-                
-            }
+    .view-all {
+        display: block;
+        width: fit-content;
+        padding: 0.4rem 1.2rem;
+        border: 2px solid black;
+        border-radius: 7px;
+        background-color: #f6f6f7;
+        color: black;
+        font-weight: 600;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
         }
     }
 }

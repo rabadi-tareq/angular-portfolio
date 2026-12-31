@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" fill="none">
+  <!-- Decorative hero art, isometric option B: a large exploded stack of four slabs with a guide line, filling the hero height. -->
+  <g stroke="#0f9d8f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.4">
+    <path d="M20 190H150Q170 190 170 170V150" />
+    <path d="M590 40H560Q544 40 544 56V90" />
+  </g>
+  <circle cx="20" cy="190" r="6" fill="#0f9d8f" opacity="0.6" />
+  <circle cx="590" cy="40" r="6" fill="#7c6cf0" opacity="0.6" />
+  <path d="M380 20V225" stroke="#0f9d8f" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round" opacity="0.5" />
+
+  <!-- Slab 1 (bottom, widest) -->
+  <path d="M250 150L380 215V229L250 164Z" fill="#7ac9be" />
+  <path d="M380 215L510 150V164L380 229Z" fill="#a9e3da" />
+  <path d="M380 85L510 150L380 215L250 150Z" fill="#d4f4ef" stroke="#a9e3da" stroke-width="1.5" stroke-linejoin="round" />
+
+  <!-- Slab 2 -->
+  <path d="M270 123L380 178V192L270 137Z" fill="#0b7f74" />
+  <path d="M380 178L490 123V137L380 192Z" fill="#0f9d8f" />
+  <path d="M380 68L490 123L380 178L270 123Z" fill="#4fd6c6" stroke="#8fe6da" stroke-width="1.5" stroke-linejoin="round" />
+
+  <!-- Slab 3 -->
+  <path d="M290 96L380 141V155L290 110Z" fill="#5b4bd0" />
+  <path d="M380 141L470 96V110L380 155Z" fill="#7c6cf0" />
+  <path d="M380 51L470 96L380 141L290 96Z" fill="#a99cff" stroke="#c9c2fb" stroke-width="1.5" stroke-linejoin="round" />
+
+  <!-- Slab 4 (top) -->
+  <path d="M310 69L380 104V118L310 83Z" fill="#4a3cb8" />
+  <path d="M380 104L450 69V83L380 118Z" fill="#5b4bd0" />
+  <path d="M380 34L450 69L380 104L310 69Z" fill="#7c6cf0" stroke="#a99cff" stroke-width="1.5" stroke-linejoin="round" />
+  <path d="M380 50L412 69L380 88L348 69Z" fill="#fff" opacity="0.35" />
+
+  <g opacity="0.9">
+    <path d="M200 70L214 78L200 86L186 78Z" fill="#c9c2fb" />
+    <path d="M560 160L572 167L560 174L548 167Z" fill="#7fd8cc" />
+    <path d="M120 120L131 126L120 132L109 126Z" fill="#b7ece4" />
+    <path d="M300 22L309 27L300 32L291 27Z" fill="#a99cff" />
+  </g>
+</svg>

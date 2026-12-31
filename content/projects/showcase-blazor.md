@@ -6,5 +6,6 @@ topics: [asp-net-core, blazor, blazor-webassembly, csharp, js-interop, mudblazor
 tags: [showcase, openSource]
 image: /assets/images/projects/blazor-showcase.png
 show: true
+flagship: true
 date: 01/06/2026
 ---

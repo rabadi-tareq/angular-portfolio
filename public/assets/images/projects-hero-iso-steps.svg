@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" fill="none">
+  <!-- Decorative hero art, isometric option C: five extruded blocks climbing like steps (growth of a portfolio), filling the hero height. -->
+  <path d="M10 222H150" stroke="#0f9d8f" stroke-width="3" stroke-linecap="round" opacity="0.4" />
+  <circle cx="10" cy="222" r="6" fill="#0f9d8f" opacity="0.6" />
+
+  <!-- Block 1 -->
+  <path d="M40 150L90 175V205L40 180Z" fill="#0b7f74" />
+  <path d="M90 175L140 150V180L90 205Z" fill="#0f9d8f" />
+  <path d="M90 125L140 150L90 175L40 150Z" fill="#4fd6c6" />
+
+  <!-- Block 2 -->
+  <path d="M145 130L195 155V207L145 182Z" fill="#4a3cb8" />
+  <path d="M195 155L245 130V182L195 207Z" fill="#5b4bd0" />
+  <path d="M195 105L245 130L195 155L145 130Z" fill="#a99cff" />
+
+  <!-- Block 3 -->
+  <path d="M250 110L300 135V209L250 184Z" fill="#0b7f74" />
+  <path d="M300 135L350 110V184L300 209Z" fill="#0f9d8f" />
+  <path d="M300 85L350 110L300 135L250 110Z" fill="#4fd6c6" />
+
+  <!-- Block 4 -->
+  <path d="M355 90L405 115V211L355 186Z" fill="#4a3cb8" />
+  <path d="M405 115L455 90V186L405 211Z" fill="#5b4bd0" />
+  <path d="M405 65L455 90L405 115L355 90Z" fill="#a99cff" />
+
+  <!-- Block 5 (tallest) -->
+  <path d="M460 70L510 95V213L460 188Z" fill="#0b7f74" />
+  <path d="M510 95L560 70V188L510 213Z" fill="#0f9d8f" />
+  <path d="M510 45L560 70L510 95L460 70Z" fill="#4fd6c6" />
+  <path d="M510 56L534 70L510 84L486 70Z" fill="#fff" opacity="0.4" />
+
+  <g opacity="0.9">
+    <path d="M100 70L112 77L100 84L88 77Z" fill="#c9c2fb" />
+    <path d="M330 30L341 36L330 42L319 36Z" fill="#7fd8cc" />
+    <path d="M580 120L590 126L580 132L570 126Z" fill="#a99cff" />
+  </g>
+</svg>

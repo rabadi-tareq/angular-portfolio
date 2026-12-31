@@ -26,6 +26,34 @@ describe('ProjectCard', () => {
     expect(containers[1].querySelector('div')?.textContent?.trim()).toBe('#openSource');
   });
 
+  it('is large by default and switches to the small size on request', async () => {
+    const container = () => root.querySelector('.project-card-container');
+    expect(container()?.classList.contains('size-small')).toBe(false);
+
+    const fixture = TestBed.createComponent(ProjectCard);
+    fixture.componentRef.setInput('project', project);
+    fixture.componentRef.setInput('size', 'small');
+    await fixture.whenStable();
+    const small = fixture.nativeElement as HTMLElement;
+    expect(small.querySelector('.project-card-container')?.classList.contains('size-small')).toBe(
+      true,
+    );
+  });
+
+  it('is compact by default and shows the details when `detailed` is set', async () => {
+    const container = () => root.querySelector('.project-card-container');
+    expect(container()?.classList.contains('detailed')).toBe(false);
+
+    const fixture = TestBed.createComponent(ProjectCard);
+    fixture.componentRef.setInput('project', project);
+    fixture.componentRef.setInput('detailed', true);
+    await fixture.whenStable();
+    const detailed = fixture.nativeElement as HTMLElement;
+    expect(detailed.querySelector('.project-card-container')?.classList.contains('detailed')).toBe(
+      true,
+    );
+  });
+
   it('renders topics, the last-updated date and both action links', () => {
     expect(root.querySelectorAll('.topic .item').length).toBe(project.topics.length);
     expect(root.querySelector('.last-updated')?.textContent?.trim()).toBe(

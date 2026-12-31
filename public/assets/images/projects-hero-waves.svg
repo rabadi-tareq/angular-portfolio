@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" fill="none">
+  <!-- Decorative hero art, option 7: layered abstract waves and blobs, no objects. -->
+  <defs>
+    <linearGradient id="w1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4fd6c6" />
+      <stop offset="1" stop-color="#7c6cf0" />
+    </linearGradient>
+    <linearGradient id="w2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0f9d8f" />
+      <stop offset="1" stop-color="#a99cff" />
+    </linearGradient>
+    <linearGradient id="blob" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bfeee7" />
+      <stop offset="1" stop-color="#c9c2fb" />
+    </linearGradient>
+  </defs>
+  <path d="M440 10C520 -10 590 40 575 100C560 158 480 170 440 130C400 90 390 30 440 10Z" fill="url(#blob)" opacity="0.8" />
+  <circle cx="110" cy="52" r="26" fill="#c9c2fb" opacity="0.7" />
+  <circle cx="170" cy="30" r="9" fill="#7fd8cc" opacity="0.8" />
+  <path d="M0 150C90 100 170 210 290 150S500 70 600 130V240H0Z" fill="url(#w1)" opacity="0.35" />
+  <path d="M0 175C110 130 190 225 310 170S510 105 600 160V240H0Z" fill="url(#w2)" opacity="0.45" />
+  <path d="M0 205C120 170 210 240 330 200S520 150 600 190V240H0Z" fill="url(#w1)" opacity="0.65" />
+</svg>

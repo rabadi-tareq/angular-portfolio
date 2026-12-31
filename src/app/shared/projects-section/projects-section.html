@@ -1,28 +1,10 @@
-<div class="projects-container">
-  <div class="center">
-    <table class="table">
-      <tbody>
-        <tr>
-          <td>
-            <table>
-              <tbody>
-                <tr>
-                  <td>
-                    <app-underlined-title header="Projects" />
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </td>
-        </tr>
-        <tr>
-          <td class="projects">
-            @for (project of store.visibleProjects; track project.file) {
-              <div><app-project-card [project]="project" /></div>
-            }
-          </td>
-        </tr>
-      </tbody>
-    </table>
+<section class="projects-container">
+  <div class="view-all-row">
+    <a class="view-all" routerLink="/pages/projects.html">View All Projects</a>
   </div>
-</div>
+  <div class="projects">
+    @for (project of store.flagshipProjects; track project.file) {
+      <app-project-card [project]="project" size="large" />
+    }
+  </div>
+</section>

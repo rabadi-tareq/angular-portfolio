@@ -12,4 +12,6 @@ import { ContentStore } from '../../content/content-store';
 })
 export class Banner {
   protected readonly store = inject(ContentStore);
+  /** The home banner shows only the first two bio bullets; bio_items.yml keeps all of them. */
+  protected readonly bioItems = this.store.site.bioItems.slice(0, 2);
 }

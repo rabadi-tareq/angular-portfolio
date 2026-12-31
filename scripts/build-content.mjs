@@ -154,6 +154,7 @@ function buildProjects() {
       tags: asStringArray(data.tags),
       image: data.image ? String(data.image) : '',
       show: data.show === true,
+      flagship: data.flagship === true,
       dateIso,
       dateDisplay: formatLongDate(dateIso),
       contentHtml: renderMarkdown(body),

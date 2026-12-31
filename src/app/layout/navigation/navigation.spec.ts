@@ -31,6 +31,6 @@ describe('Navigation', () => {
     const labels = Array.from(root.querySelectorAll('.right-nav a')).map((a) =>
       a.textContent?.trim(),
     );
-    expect(labels).toEqual(['Home', 'Skills', 'Projects', 'Experience', 'Education']);
+    expect(labels).toEqual(['Home', 'Projects']);
   });
 });

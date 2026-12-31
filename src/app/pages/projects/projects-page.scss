@@ -1,0 +1,168 @@
+/**
+ * SPDX-License-Identifier: gpl-3.0
+ */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 4.5rem 1.5rem; // left padding matches the filter so the text lines up
+  background: linear-gradient(100deg, #d9f6f1 0%, #f0fefc 55%, #ffffff 100%);
+  border-bottom: 1px solid #cfe7e3; // soft hairline instead of the solid black frame
+
+  h1 {
+    margin: 0;
+    font-size: 2.6rem;
+    font-weight: 700;
+    font-family: "Open Sans", Arial, sans-serif;
+  }
+
+  p {
+    max-width: 48rem;
+    margin: 0.8rem 0 0;
+    color: #424a55;
+    font-size: 1.15rem;
+    line-height: 1.6;
+  }
+
+  // Decorative art on the right; it never affects the hero's height or the text.
+  .hero-art {
+    position: absolute;
+    top: 0;
+    right: 3rem;
+    height: 100%;
+    width: auto;
+    pointer-events: none;
+
+    @media (max-width: 1100px) {
+      display: none;
+    }
+  }
+}
+
+.layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 3rem;
+  box-sizing: border-box;
+  padding: 1.25rem 2rem 1.5rem 0; // the filter sits flush with the left edge of the screen
+}
+
+.search {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #a1a8b3;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1.1rem;
+}
+
+.filter {
+  flex: none;
+  box-sizing: border-box;
+  width: 22rem;
+  font-size: 1.1rem;
+  padding: 1rem 1.5rem 1.5rem;
+  background-color: #f0fefc; // same as the hero
+  border-radius: 0 10px 10px 0;
+
+  h2 {
+    margin: 0 0 1rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid #cfe7e3;
+    font-size: 1.75rem;
+  }
+
+  .search {
+    font-size: inherit;
+  }
+
+  h3 {
+    margin: 1.3rem 0 0.5rem;
+    font-size: 1.25rem;
+  }
+
+  .topics {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      padding: 0.2rem 0;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+
+      &:hover input {
+        border-color: #0f9d8f;
+      }
+    }
+
+    input[type="checkbox"] {
+      appearance: none;
+      flex: none;
+      display: grid;
+      place-content: center;
+      margin: 0;
+      width: 1.25rem;
+      height: 1.25rem;
+      border: 2px solid #8a94a3;
+      border-radius: 6px;
+      background-color: #fff;
+      cursor: pointer;
+      transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+
+      // the check mark
+      &::after {
+        content: "";
+        width: 0.3rem;
+        height: 0.6rem;
+        margin-top: -0.1rem;
+        border: solid #fff;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg) scale(0);
+        transition: transform 0.15s ease;
+      }
+
+      &:checked {
+        background-color: #0f9d8f;
+        border-color: #0f9d8f;
+
+        &::after {
+          transform: rotate(45deg) scale(1);
+        }
+      }
+
+      &:focus-visible {
+        outline: 2px solid #0f9d8f;
+        outline-offset: 2px;
+      }
+    }
+  }
+}
+
+.results {
+  flex: 1;
+  min-width: 0;
+
+  .count {
+    margin: 1.4rem 0 1.2rem;
+    color: #1f2933;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+  }
+}

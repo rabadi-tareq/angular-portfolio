@@ -14,4 +14,8 @@ import { Project } from '../../content/content.models';
 export class ProjectCard {
   protected readonly store = inject(ContentStore);
   readonly project = input.required<Project>();
+  /** `large` on Home; `small` is fixed-width; `fill` takes its container's width (Projects page). */
+  readonly size = input<'large' | 'small' | 'fill'>('large');
+  /** Shows description, date, topics, tags and links; Home keeps the compact image-only card. */
+  readonly detailed = input(false);
 }

@@ -15,6 +15,7 @@ import { NotFoundPage } from './pages/not-found/not-found-page';
 import { PlaceholderPage } from './pages/placeholder/placeholder-page';
 import { PostPage } from './pages/post/post-page';
 import { ProjectDetailPage } from './pages/project-detail/project-detail-page';
+import { ProjectsPage } from './pages/projects/projects-page';
 import { StaffPage } from './pages/staff/staff-page';
 
 // Paths intentionally keep Jekyll's ".html" suffixes so existing URLs keep working.
@@ -24,7 +25,7 @@ export const routes: Routes = [
   { path: 'pages/blog.html', component: BlogPage, title: 'Blogs' },
   { path: 'pages/staff.html', component: StaffPage, title: 'Staff' },
   { path: 'pages/skills.html', component: PlaceholderPage, title: 'Skills' },
-  { path: 'pages/projects.html', component: PlaceholderPage, title: 'Projects' },
+  { path: 'pages/projects.html', component: ProjectsPage, title: 'Projects' },
   { path: 'pages/experience.html', component: PlaceholderPage, title: 'Experience' },
   { path: 'pages/certifications.html', component: PlaceholderPage, title: 'Certifications' },
   { path: 'pages/education.html', component: PlaceholderPage, title: 'Education' },

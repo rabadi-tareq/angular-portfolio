@@ -66,6 +66,15 @@ test('buildSiteContent matches the repository content', () => {
     ],
   );
   const dsa = content.projects.find((p) => p.file === 'data-structures-and-algorithms-in-c-sharp');
+  assert.deepEqual(
+    content.projects.filter((p) => p.flagship).map((p) => p.file),
+    [
+      'showcase-asp-net-core',
+      'data-structures-and-algorithms-in-c-sharp',
+      'showcase-blazor',
+      '11_aspnet-core-web-api',
+    ],
+  );
   assert.equal(dsa.dateDisplay, 'July 03, 2026');
   assert.equal(dsa.topics.length, 9);
   assert.deepEqual(content.projects.find((p) => p.file === '04_advanced-csharp').topics, []);

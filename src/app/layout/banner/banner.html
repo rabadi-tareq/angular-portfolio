@@ -32,18 +32,13 @@
       <tr class="bio-row">
         <td class="content" colspan="2">
           <ul>
-            @for (item of store.site.bioItems; track $index) {
+            @for (item of bioItems; track $index) {
               <li>
                 <pre>{{ item.name }}</pre>
               </li>
             }
           </ul>
         </td>
-      </tr>
-      <tr class="domains-row">
-        @for (item of store.site.domains; track $index) {
-          <td>{{ item.name }}</td>
-        }
       </tr>
     </tbody>
   </table>

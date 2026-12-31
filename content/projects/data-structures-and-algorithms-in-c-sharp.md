@@ -7,5 +7,6 @@ topics: [algorithms, csharp, data-structures, dynamic, graph, greedy, np-complet
 tags: [foundational]
 image: /assets/images/projects/dsa-in-csharp.png
 show: true
+flagship: true
 date: 03/07/2026
 ---

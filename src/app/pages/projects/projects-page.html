@@ -1,0 +1,39 @@
+<section class="hero">
+  <img class="hero-art" src="/assets/images/projects-hero-iso-stack.svg" alt="" />
+  <h1>Projects</h1>
+  <p>A catalog of my open-source work: showcases, learning projects and reference implementations.</p>
+</section>
+
+<div class="layout">
+  <aside class="filter">
+    <h2>Filter</h2>
+    <input type="search" class="search" aria-label="Find a topic" placeholder="Find a topic" />
+    @for (group of filterGroups; track group.title) {
+      <section class="group">
+        <h3>{{ group.title }}</h3>
+        <ul class="topics">
+          @for (item of group.items; track item) {
+            <li>
+              <label><input type="checkbox" [value]="item" /> {{ item }}</label>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  </aside>
+
+  <main class="results">
+    <input
+      type="search"
+      class="search"
+      aria-label="Search projects"
+      placeholder="Search projects"
+    />
+    <div class="count">{{ store.visibleProjects.length }} projects</div>
+    <div class="grid">
+      @for (project of store.visibleProjects; track project.file) {
+        <app-project-card [project]="project" size="fill" [detailed]="true" />
+      }
+    </div>
+  </main>
+</div>

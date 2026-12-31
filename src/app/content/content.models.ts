@@ -31,6 +31,8 @@ export interface Project {
   tags: string[];
   image: string;
   show: boolean;
+  /** Featured in the Home page's flagship row. */
+  flagship: boolean;
   /** "YYYY-MM-DD" */
   dateIso: string;
   /** e.g. "July 03, 2026" */

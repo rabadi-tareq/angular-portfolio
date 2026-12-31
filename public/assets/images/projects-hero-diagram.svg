@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" fill="none" font-family="'Segoe UI', Arial, sans-serif" font-weight="600" text-anchor="middle">
+  <!-- Decorative hero art, option 6: a small architecture diagram (client, API, event bus, service, database inside a cloud boundary). -->
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8z" fill="#0f9d8f" />
+    </marker>
+    <linearGradient id="api" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4fd6c6" />
+      <stop offset="1" stop-color="#0f9d8f" />
+    </linearGradient>
+    <linearGradient id="bus" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a99cff" />
+      <stop offset="1" stop-color="#7c6cf0" />
+    </linearGradient>
+  </defs>
+
+  <!-- cloud boundary -->
+  <rect x="312" y="12" width="276" height="216" rx="18" stroke="#0f9d8f" stroke-width="2" stroke-dasharray="7 6" opacity="0.5" />
+  <text x="572" y="219" font-size="12" fill="#0b7f74" text-anchor="end" opacity="0.8">Cloud</text>
+
+  <!-- connections -->
+  <g stroke="#0f9d8f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)">
+    <path d="M132 125H172" marker-end="url(#arrow)" />
+    <path d="M286 108C306 108 310 62 326 62" marker-end="url(#arrow)" />
+    <path d="M286 142C306 142 310 178 326 178" marker-end="url(#arrow)" />
+    <path d="M442 178H486" marker-end="url(#arrow)" />
+    <path d="M442 62H530V120" marker-end="url(#arrow)" />
+  </g>
+
+  <!-- client: a browser window -->
+  <rect x="24" y="94" width="108" height="76" rx="12" fill="#8fd5cb" opacity="0.4" transform="translate(4 4)" />
+  <rect x="20" y="90" width="108" height="76" rx="12" fill="#fff" stroke="#a9e3da" stroke-width="2" />
+  <path d="M20 102a12 12 0 0 1 12-12h84a12 12 0 0 1 12 12v8H20z" fill="#d4f4ef" />
+  <circle cx="34" cy="100" r="3" fill="#ff8f8f" /><circle cx="45" cy="100" r="3" fill="#ffd36b" /><circle cx="56" cy="100" r="3" fill="#6fd6a0" />
+  <rect x="34" y="122" width="52" height="7" rx="3.5" fill="#cfe7e3" /><rect x="34" y="136" width="76" height="7" rx="3.5" fill="#e3f1ef" />
+  <text x="74" y="188" font-size="13" fill="#0b7f74">Client</text>
+
+  <!-- API -->
+  <rect x="180" y="94" width="108" height="76" rx="14" fill="#0b7f74" opacity="0.25" transform="translate(4 4)" />
+  <rect x="176" y="90" width="108" height="76" rx="14" fill="url(#api)" />
+  <text x="230" y="123" font-size="22" fill="#fff" font-weight="700">{ }</text>
+  <text x="230" y="150" font-size="14" fill="#fff">Web API</text>
+
+  <!-- event bus -->
+  <rect x="334" y="34" width="108" height="56" rx="14" fill="#5b4bd0" opacity="0.25" transform="translate(4 4)" />
+  <rect x="330" y="30" width="108" height="56" rx="14" fill="url(#bus)" />
+  <g fill="#fff" opacity="0.9"><circle cx="352" cy="49" r="3.5" /><circle cx="368" cy="49" r="3.5" opacity="0.7" /><circle cx="384" cy="49" r="3.5" opacity="0.5" /></g>
+  <text x="384" y="74" font-size="14" fill="#fff">Event Bus</text>
+
+  <!-- service -->
+  <rect x="334" y="154" width="108" height="56" rx="14" fill="#8fd5cb" opacity="0.4" transform="translate(4 4)" />
+  <rect x="330" y="150" width="108" height="56" rx="14" fill="#fff" stroke="#a9e3da" stroke-width="2" />
+  <text x="384" y="184" font-size="14" fill="#0b7f74">Service</text>
+
+  <!-- database -->
+  <path d="M492 140V188a38 10 0 0 0 76 0V140" fill="#d9d2ff" stroke="#7c6cf0" stroke-width="2" />
+  <ellipse cx="530" cy="140" rx="38" ry="10" fill="#efeaff" stroke="#7c6cf0" stroke-width="2" />
+  <text x="530" y="175" font-size="14" fill="#4b3bb8">SQL</text>
+</svg>

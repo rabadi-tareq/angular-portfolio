@@ -1,0 +1,38 @@
+/**
+ * SPDX-License-Identifier: gpl-3.0
+ */
+
+.jd-matcher {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 0.7rem 1rem;
+  width: 70%;
+  background-color: #f6f6f7;
+  border: 1px solid #c9ced6;
+  border-radius: 10px;
+
+  .input {
+    flex: 1;
+    box-sizing: border-box;
+    padding: 0.5rem;
+    border: 1px solid #a1a8b3;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    resize: none;
+  }
+
+  .submit {
+    padding: 0.6rem 1.4rem;
+    border: 2px solid black;
+    border-radius: 7px;
+    background-color: #c3f7c8;
+    color: black;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+}

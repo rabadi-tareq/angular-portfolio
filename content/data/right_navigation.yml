@@ -5,19 +5,19 @@
   show: true
 - name: Skills
   link: /pages/skills.html
-  show: true
+  show: false
 - name: Projects
   link: /pages/projects.html
   show: true
 - name: Experience
   link: /pages/experience.html
-  show: true
+  show: false
 - name: Certification
   link: /pages/certifications.html
   show: false
 - name: Education
   link: /pages/education.html
-  show: true
+  show: false
 - name: Blog
   link: /pages/blog.html
   show: false

@@ -3,11 +3,33 @@
  */
 
 .project-card-container {
+  // Sizing hooks: everything below scales from these custom properties.
+  --card-width: 20rem;
+  --card-gap: 0.5rem;
+  --card-font-size: 0.9rem;
+  --card-description-lines: 2;
+  --card-topics-height: 3.7rem;
+
   display: flex;
   flex-direction: column;
   overflow: clip; // helps remove the outliers tech bars
-  padding-top: 5rem;
-  width: 420px;
+  box-sizing: border-box;
+  width: var(--card-width);
+  font-size: var(--card-font-size);
+
+  &.size-small {
+    --card-width: 15.5rem;
+    --card-gap: 0.35rem;
+    --card-font-size: 0.8rem;
+    --card-description-lines: 3;
+    --card-topics-height: 3.6rem;
+  }
+
+  // Fills its grid cell (Projects page) so the gap between cards stays small.
+  &.size-fill {
+    --card-width: 100%;
+    --card-description-lines: 3;
+  }
 
   $shadow-color: rgba(0, 0, 0, 0.2);
   $transition-speed: 0.4s;
@@ -16,6 +38,9 @@
     padding: 0.5rem;
 
     img {
+      display: block;
+      width: 100%;
+      height: auto; // images are 400x320 and contain lettering: scale, never crop
       box-shadow: 0 4px 8px $shadow-color;
       transition:
         transform $transition-speed ease,
@@ -32,45 +57,53 @@
   }
 
   .last-updated {
+    display: none; // hidden unless .detailed (see the end of this file)
     color: orangered;
-    font-size: 0.9rem;
+    font-size: 0.9em;
     padding-left: 0.7rem;
-    height: 20px;
   }
 
   .description {
     color: grey;
     padding-left: 0.7rem;
-    padding-top: 1rem;
-    width: 80%;
-    line-height: 1.5;
-    height: 90px;
+    padding-top: var(--card-gap);
+    padding-right: 0.7rem;
+    line-height: 1.4;
+    height: calc(var(--card-description-lines) * 1.4em); // fixed so every card has the same height
+    display: none;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--card-description-lines);
+    line-clamp: var(--card-description-lines);
+    overflow: hidden;
   }
 
   .topic {
-    display: flex;
+    display: none;
     flex-wrap: wrap;
     justify-content: flex-start;
-    padding-top: 1rem;
-    height: 100px; //might be needed later if one item has a lot more tags than average
-    max-width: 400px;
+    padding-top: var(--card-gap);
+    padding-left: 0.4rem;
+    height: var(--card-topics-height); // the daily bot may add more topics; extra ones are clipped
+    overflow: hidden;
 
     .item {
       display: list-item;
       list-style-type: "|";
       list-style-position: outside;
-      padding: 0.6rem;
+      padding: 0.25rem 0.5rem;
       color: blue;
     }
   }
 
   .tags {
-    display: flex;
+    display: none;
     flex-wrap: wrap;
     justify-content: flex-start;
-    padding-top: 1rem;
+    padding-top: var(--card-gap);
     padding-left: 0.5rem;
     width: 90%;
+    box-sizing: border-box;
+    height: calc(var(--card-gap) + 2rem); // fixed row height, same on every card
 
     .tooltip-container {
       /* Required for positioning the tooltip relative to this element */
@@ -140,14 +173,15 @@
   }
 
   .action-buttons {
-    display: flex;
-    padding-top: 1.5rem;
+    display: none;
+    padding-top: var(--card-gap);
+    padding-bottom: 0.5rem;
     width: 100%;
     padding-left: 0.5rem;
     img {
       filter: drop-shadow(5px 5px 10px rgba(96, 101, 109, 0.5));
-      width: 1.2rem;
-      height: 1.2rem;
+      width: 1.2em;
+      height: 1.2em;
     }
 
     .button-link {
@@ -159,11 +193,29 @@
       color: black;
       cursor: pointer;
       border: 2px solid black;
-      width: 33%;
+      width: 40%;
       border-radius: 7px;
       margin-right: 10px;
-      height: 1.5rem;
+      height: 1.6em;
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     }
+  }
+
+  // Home shows the image only; the Projects page opts in to the rest.
+  &.detailed {
+    .description {
+      display: -webkit-box;
+    }
+
+    .last-updated {
+      display: block;
+    }
+
+    .tags {
+      display: flex;
+    }
+
+    // TEMPORARILY HIDDEN on every card: add `.topic` (display: flex) and `.action-buttons`
+    // (display: block) here to restore the tech stack and the Read More / View Code buttons.
   }
 }

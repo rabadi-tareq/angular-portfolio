@@ -3,7 +3,7 @@
  */
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-/** Used for pages that are intentionally empty (skills, projects, experience, certifications, education). */
+/** Used for pages that are intentionally empty (skills, experience, certifications, education). */
 @Component({
   selector: 'app-placeholder-page',
   template: '',

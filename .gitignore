@@ -39,6 +39,9 @@ testem.log
 /typings
 __screenshots__/
 
+# Visual Studio
+.vs/
+
 # System files
 .DS_Store
 Thumbs.db
