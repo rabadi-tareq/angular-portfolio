@@ -4,7 +4,23 @@
     class="input"
     rows="2"
     aria-label="Job description"
+    [attr.aria-invalid]="error() ? 'true' : null"
+    aria-describedby="jd-feedback"
     placeholder="Paste a job description to see how I can and can't help you, please make sure you're clear on what's required and what's preferred"
+    [value]="text()"
+    (input)="onInput($event)"
   ></textarea>
-  <button type="button" class="submit">Run</button>
+  <button type="button" class="submit" (click)="submit()">Run</button>
+  <p
+    id="jd-feedback"
+    class="feedback"
+    [class.invalid]="error()"
+    [attr.role]="error() ? 'alert' : null"
+  >
+    @if (error(); as message) {
+      {{ message }}
+    } @else {
+      {{ length() }} / {{ maxLength }} characters (minimum {{ minLength }})
+    }
+  </p>
 </section>

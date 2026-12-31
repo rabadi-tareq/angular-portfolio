@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rabadi-tareq.github.io/contracts/jd-matcher.schema.json",
+  "title": "JdMatchResponse",
+  "description": "Single source of truth for POST /api/jd-match. The root is the response (usable as an Azure OpenAI strict structured-output schema); the request lives in $defs.JdMatchRequest.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "isJobDescription",
+    "rejectionReason",
+    "summary",
+    "directMatches",
+    "transferable",
+    "gaps"
+  ],
+  "properties": {
+    "isJobDescription": {
+      "type": "boolean",
+      "description": "False when the input is not a job description. The remaining fields are then null or empty."
+    },
+    "rejectionReason": {
+      "type": ["string", "null"],
+      "description": "Why the input was rejected. Null when isJobDescription is true."
+    },
+    "summary": {
+      "type": ["string", "null"],
+      "description": "1-2 sentence executive fit summary for a recruiter or hiring manager. Null when rejected."
+    },
+    "directMatches": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/DirectMatchItem" }
+    },
+    "transferable": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/TransferableItem" }
+    },
+    "gaps": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/GapItem" }
+    }
+  },
+  "$defs": {
+    "JdMatchRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["jobDescription"],
+      "properties": {
+        "jobDescription": {
+          "type": "string",
+          "minLength": 50,
+          "maxLength": 12000
+        }
+      }
+    },
+    "DirectMatchItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requirement", "evidence", "repoSlug"],
+      "properties": {
+        "requirement": {
+          "type": "string",
+          "description": "Requirement extracted from the JD."
+        },
+        "evidence": {
+          "type": "string",
+          "description": "Concrete experience or metric from the candidate's background."
+        },
+        "repoSlug": {
+          "type": ["string", "null"],
+          "description": "A slug from grounding-payload.json repoSlugAllowlist, or null."
+        }
+      }
+    },
+    "TransferableItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requirement", "bridge", "repoSlug"],
+      "properties": {
+        "requirement": {
+          "type": "string",
+          "description": "Adjacent requirement from the JD."
+        },
+        "bridge": {
+          "type": "string",
+          "description": "How existing experience maps to this requirement."
+        },
+        "repoSlug": {
+          "type": ["string", "null"],
+          "description": "A slug from grounding-payload.json repoSlugAllowlist, or null."
+        }
+      }
+    },
+    "GapItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requirement", "context"],
+      "properties": {
+        "requirement": {
+          "type": "string",
+          "description": "Requirement without direct experience."
+        },
+        "context": {
+          "type": "string",
+          "description": "Honest, concise framing of the gap."
+        }
+      }
+    }
+  }
+}

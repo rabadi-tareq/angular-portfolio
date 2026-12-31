@@ -1,0 +1,132 @@
+/**
+ * SPDX-License-Identifier: gpl-3.0
+ */
+
+.results {
+  display: block;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 1rem;
+  width: 70%;
+  max-width: 60rem;
+}
+
+.card {
+  margin-bottom: 1rem;
+  padding: 0.8rem 1.2rem;
+  background-color: #f6f6f7;
+  border: 1px solid #c9ced6;
+  border-radius: 10px;
+
+  h2 {
+    margin: 0.2rem 0 0.6rem;
+    font-size: 1.2rem;
+  }
+
+  h3 {
+    margin: 0.6rem 0 0.2rem;
+    font-size: 1rem;
+  }
+
+  p {
+    margin: 0.2rem 0;
+  }
+}
+
+.direct {
+  border-left: 5px solid #2f9e44;
+}
+
+.transferable {
+  border-left: 5px solid #f59f00;
+}
+
+.gaps {
+  border-left: 5px solid #868e96;
+}
+
+.project-link {
+  display: inline-block;
+  margin-top: 0.3rem;
+  font-weight: 600;
+}
+
+.empty {
+  color: #4b5563;
+}
+
+.banner {
+  margin-bottom: 1rem;
+  padding: 0.8rem 1.2rem;
+  border-radius: 10px;
+  border: 1px solid;
+
+  &.error {
+    background-color: #fef2f2;
+    border-color: #fca5a5;
+  }
+
+  &.rejection {
+    background-color: #fffbeb;
+    border-color: #fcd34d;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 0.8rem;
+
+  button {
+    padding: 0.5rem 1.2rem;
+    border: 2px solid black;
+    border-radius: 7px;
+    background-color: white;
+    color: black;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &.primary {
+      background-color: #c3f7c8;
+    }
+  }
+}
+
+.bar {
+  height: 0.8rem;
+  margin: 0.6rem 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+
+  &.title {
+    width: 35%;
+    height: 1.1rem;
+  }
+
+  &.short {
+    width: 60%;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    animation: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .results {
+    width: 100%;
+  }
+}

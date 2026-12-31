@@ -4,6 +4,7 @@
 
 .jd-matcher {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
   box-sizing: border-box;
@@ -23,6 +24,18 @@
     font-family: inherit;
     font-size: 1rem;
     resize: none;
+  }
+
+  .feedback {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 0.85rem;
+    color: #4b5563;
+
+    &.invalid {
+      color: #b91c1c;
+      font-weight: 600;
+    }
   }
 
   .submit {

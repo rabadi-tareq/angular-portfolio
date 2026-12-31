@@ -1,0 +1,93 @@
+<main class="results">
+  <h1>How I match your role</h1>
+
+  @if (!ready() || matcher.status() === 'loading') {
+    <div class="skeleton" role="status" aria-busy="true" aria-label="Analyzing job description">
+      <div class="card">
+        <div class="bar title"></div>
+        <div class="bar"></div>
+        <div class="bar short"></div>
+      </div>
+      @for (n of [1, 2, 3]; track n) {
+        <div class="card">
+          <div class="bar title"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar short"></div>
+        </div>
+      }
+    </div>
+  } @else if (matcher.status() === 'error') {
+    <div class="banner error" role="alert">
+      <p>{{ matcher.error()?.message }}</p>
+      <div class="actions">
+        <button type="button" class="primary" (click)="retry()">Retry</button>
+        <button type="button" (click)="tryAnother()">Try another JD</button>
+      </div>
+    </div>
+  } @else if (matcher.result(); as result) {
+    @if (!result.isJobDescription) {
+      <div class="banner rejection" role="alert">
+        <p>{{ result.rejectionReason ?? "That doesn't look like a job description." }}</p>
+        <div class="actions">
+          <button type="button" class="primary" (click)="tryAnother()">Try another JD</button>
+        </div>
+      </div>
+    } @else {
+      <section class="card summary" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Executive summary</h2>
+        <p>{{ result.summary }}</p>
+      </section>
+
+      <section class="card direct" aria-labelledby="direct-heading">
+        <h2 id="direct-heading">Direct match</h2>
+        @for (item of result.directMatches; track $index) {
+          <article>
+            <h3>{{ item.requirement }}</h3>
+            <p>{{ item.evidence }}</p>
+            @if (item.repoSlug; as slug) {
+              <a class="project-link" [routerLink]="projectLink(slug)">{{ projectTitle(slug) }}</a>
+            }
+          </article>
+        } @empty {
+          <p class="empty">No direct matches were found.</p>
+        }
+      </section>
+
+      <section class="card transferable" aria-labelledby="transferable-heading">
+        <h2 id="transferable-heading">Transferable</h2>
+        @for (item of result.transferable; track $index) {
+          <article>
+            <h3>{{ item.requirement }}</h3>
+            <p>{{ item.bridge }}</p>
+            @if (item.repoSlug; as slug) {
+              <a class="project-link" [routerLink]="projectLink(slug)">{{ projectTitle(slug) }}</a>
+            }
+          </article>
+        } @empty {
+          <p class="empty">No transferable skills were identified.</p>
+        }
+      </section>
+
+      <section class="card gaps" aria-labelledby="gaps-heading">
+        <h2 id="gaps-heading">Gaps / Where I can't help</h2>
+        @for (item of result.gaps; track $index) {
+          <article>
+            <h3>{{ item.requirement }}</h3>
+            <p>{{ item.context }}</p>
+          </article>
+        } @empty {
+          <p class="empty">No gaps were identified.</p>
+        }
+      </section>
+
+      <div class="actions">
+        <button type="button" (click)="tryAnother()">Try another JD</button>
+      </div>
+    }
+  } @else {
+    <p class="empty">
+      Nothing to show yet. <a routerLink="/">Paste a job description</a> to get started.
+    </p>
+  }
+</main>

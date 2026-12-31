@@ -4,12 +4,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
+  buildGroundingPayload,
   buildSiteContent,
   formatDateToString,
   formatLongDate,
   parseProjectDate,
   sortProjects,
   titleizeSlug,
+  toPlainText,
 } from './build-content.mjs';
 
 test('parseProjectDate reads dd/mm/yyyy day first', () => {
@@ -80,4 +82,44 @@ test('buildSiteContent matches the repository content', () => {
   assert.deepEqual(content.projects.find((p) => p.file === '04_advanced-csharp').topics, []);
   assert.deepEqual(content.authors, []);
   assert.deepEqual(content.posts, []);
+});
+
+test('toPlainText strips markdown, images and HTML', () => {
+  assert.equal(
+    toPlainText(
+      '# Title\n\nSome **bold** [link](http://x.y) text.\n\n![alt](/img.png)\n\n- one\n- two',
+    ),
+    'Title Some bold link text. one two',
+  );
+  assert.equal(toPlainText('Tom &amp; Jerry <b>x</b>'), 'Tom & Jerry x');
+});
+
+test('buildGroundingPayload only grounds visible projects and exposes their slugs', () => {
+  const site = buildSiteContent();
+  const payload = buildGroundingPayload(site);
+  const visible = site.projects.filter((p) => p.show).map((p) => p.file);
+
+  assert.deepEqual(payload.repoSlugAllowlist, visible);
+  assert.deepEqual(
+    payload.projects.map((p) => p.slug),
+    visible,
+  );
+  assert.equal(payload.candidate.yearsOfExperience, 15);
+  assert.ok(payload.candidate.coreStack.length > 0);
+  assert.equal(
+    new Set(payload.candidate.coreStack.map((t) => t.toLowerCase())).size,
+    payload.candidate.coreStack.length,
+  );
+  assert.ok(payload.candidate.highlights.every((h) => !h.includes('<') && !h.includes('**')));
+  for (const project of payload.projects) {
+    assert.deepEqual(Object.keys(project), [
+      'slug',
+      'title',
+      'description',
+      'techStack',
+      'challenge',
+      'outcome',
+      'businessImpact',
+    ]);
+  }
 });

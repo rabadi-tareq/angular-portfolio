@@ -25,6 +25,7 @@ Status values: `Not started`, `Next`, `In progress`, `Waiting for review`, `Done
 | 5 | Final verification | Done | Approved. Screenshots: `Downloads\screenshots\portfolio-05-home.png`, `portfolio-05-projects.png` |
 | 6 | Single project detail page | Done | Approved. Cards open `/projects/<file>.html`; dark-slate page with header, Fast Track, accordions and sticky TOC. See Chat Notes. No screenshots (user's instruction). |
 | 7 | Projects page: cool neutral slate colors | Done | Approved. Hero and filter sidebar recolored (`projects-page.scss` only); see Chat Notes. |
+| 8 | JD Matcher: mocked vertical slice (plan Phases 1-2) | Waiting for review | Implemented from `Downloads\jd_matcher_implementation_plan.md`; Phase 3 (.NET backend) skipped. Not visually verified in a browser. See Chat Notes. |
 
 ## 3. Working Rules
 
@@ -366,3 +367,26 @@ If a chat gets long before the milestone is finished, mark it `In progress`, rec
 **Milestone 7 (Done, approved):** Projects page recolored to Cool Neutral Slate (spec: `Downloads\projects_page_cool_neutral_slate_color_update.md`), only `src/app/pages/projects/projects-page.scss` changed. Hero: gradient `#f8fafc` -> `#f1f5f9`, bottom border `#e2e8f0`, heading `#0f172a`, subtitle `#475569`. Filter sidebar: background `#f8fafc`, 1px `#e2e8f0` border on top, right and bottom (none on the left, which is flush with the screen edge), heading divider `#e2e8f0`; checkboxes unchanged. Hero art SVG unchanged. The Home banner still uses `#f0fefc` (out of scope). 34 Angular and 7 script tests pass; build prerenders 32 routes with no budget warnings.
 
 - M6 review fix: *Crucial Engineering Decisions* now opens by default (both accordions open on load; `decisionsOpen` defaults to `true` in `project-detail-page.ts` and `deep-dive.ts`). Tests updated; 34 Angular tests pass, build OK.
+
+**Milestone 8 (Waiting for review):** JD Matcher mocked vertical slice, Phases 1 and 2 of `Downloads\jd_matcher_implementation_plan.md`. Before starting I asked 10 questions; the user did not answer them individually, so the defaults below were adopted (each is easy to change).
+
+*Defaults adopted:*
+- **Hosting:** the site is static/prerendered, so `/results` is a normal prerendered route (not client-only). It renders a skeleton first and reads `sessionStorage` only after the first browser render (`afterNextRender`), which avoids hydration mismatches. If nothing is stored it redirects to `/` with `replaceUrl`.
+- **Route path:** `/results` (as in the plan), not a Jekyll-style `.html` path. `scripts/flatten-html-routes.mjs` now expects `results/index.html`.
+- **Mock flag:** new `src/environments/environment.ts` (`useMockJdMatcher: false`) and `environment.development.ts` (`true`), swapped through `fileReplacements` in the development configuration of `angular.json`. Consequence: the production site calls a real `/api/jd-match`, which 404s on the static host until a backend exists (the UI shows the generic server-error state). The mock code still ships in the production bundle (not tree-shaken) but is never registered.
+- **Existing UI:** the existing `shared/jd-matcher` component was wired up rather than replaced; the Run button stays `type="button"` with no `<form>`. Only a feedback line (`role="alert"` when invalid) and `flex-wrap` were added. Too-short feedback appears only after a submit attempt; too-long (over 12,000) shows immediately.
+- **Candidate data:** no new data file. `candidate` is derived from existing content: `yearsOfExperience` from the "15+ years" bio item, `coreStack` from project `tech` ranked by use, `domains` from `domains.yml`, `highlights` from all `bio_items.yml` entries (plain text).
+- **Project fields:** only projects with `show: true` are grounded (8). `slug` is the project file name (page is `/projects/<slug>.html`). `challenge`, `outcome` and `businessImpact` come from optional front-matter keys `challenge`, `outcome`, `business_impact`; no project has them yet, so they are all `null` (the Fast Track text on the detail page is still shared dummy content).
+- **Output location:** `grounding-payload.json` and a typed `grounding-payload.ts` (used by the Angular app for the allowlist) are written to `src/app/content/generated/`, which is gitignored. Nothing is copied to `public/` or `contracts/`.
+- **Phase 3:** skipped (optional in the plan). **Git:** nothing committed.
+
+*What was built:*
+- `contracts/jd-matcher.schema.json` (root is the response, strict-structured-output friendly; request in `$defs.JdMatchRequest`; `summary` is nullable so rejections need no placeholder text), `src/app/models/jd-matcher.models.ts`, `src/app/content/grounding.models.ts`.
+- `scripts/build-content.mjs`: new exports `toPlainText` and `buildGroundingPayload`; `npm run content` also writes the grounding files.
+- `shared/jd-matcher/jd-matcher.service.ts`: Signals (`status`, `result`, `error`), validation 50-12,000 characters (trimmed), `POST /api/jd-match`, response shape guard (malformed -> error), `repoSlug` sanitization against the allowlist (also applied when hydrating from storage), `sessionStorage` key `jd_matcher_last_result` (cleared when a new request starts), `retry()` and `clear()`. 429 -> rate-limit, status 0 -> network, anything else -> server.
+- `shared/jd-matcher/jd-mock.interceptor.ts`: 1200 ms delay; `[MOCK_NON_JD]` -> `isJobDescription: false`, `[MOCK_RATE_LIMIT]` -> 429, `[MOCK_SERVER_ERROR]` -> 503, otherwise a full fixture using the first allowlist slugs plus one deliberately invalid slug. `app.config.ts` adds `provideHttpClient(withFetch(), withInterceptors(...))`, registering the mock only when the flag is on.
+- `pages/results/` (`ResultsPage`): skeleton cards (loading and pre-hydration), Executive summary, Direct match, Transferable, Gaps / Where I can't help, project links only for valid slugs, rejection banner with **Try another JD**, error banner with **Retry**, empty-state fallback.
+- Tests: new `jd-matcher.service.spec.ts`, `jd-mock.interceptor.spec.ts`, `results-page.spec.ts`; `jd-matcher.spec.ts` rewritten (needs `provideRouter` with a `results` route and the HTTP testing providers); two new tests in `build-content.test.mjs`.
+- Result: 56 Angular and 9 script tests pass; `npm run build` succeeds, prerenders 33 routes, `results/index.html` present, no budget warnings. **Not visually verified** in a browser.
+
+*Caveats:* `coreStack` is noisy because project `tech` lists contain filler like "another" and topic-like terms. Home height was not re-measured after adding the feedback line to the JD Matcher (it sits in `margin-top: auto` space, but confirm Home is still 950px at 1920x950). Running Prettier over all of `src/app` by mistake reformatted unrelated files; they were reverted with `git checkout`, so only M8 files differ.
